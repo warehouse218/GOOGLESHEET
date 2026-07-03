@@ -226,10 +226,12 @@ const lat = position.coords.latitude;
 const lng = position.coords.longitude;
 
 const now = new Date();
-const timeString = now.getFullYear() + "-" + 
+const dateString = now.getFullYear() + "-" + 
 String(now.getMonth() + 1).padStart(2, '0') + "-" + 
-String(now.getDate()).padStart(2, '0') + " " + 
-String(now.getHours()).padStart(2, '0') + ":" + 
+String(now.getDate()).padStart(2, '0'); 
+
+  
+const timeString = String(now.getHours()).padStart(2, '0') + ":" + 
 String(now.getMinutes()).padStart(2, '0') + ":" + 
 String(now.getSeconds()).padStart(2, '0');
 
@@ -261,7 +263,7 @@ document.getElementById("status-text").innerText = "同步成功！正在自動�
 const shortUUID = cachedUUID.split('-')[0];
 // const message = `📍【位置與時間回報】\n🆔 設備ID：${deviceId}\n👤 回報人：${cachedName}\n📞 電話：${cachedPhone}\n🔒 裝置碼：${shortUUID}\n⏱️ 時間：${timeString}\n📱 裝置：${deviceInfo}\n🌐 座標：${lat}, ${lng}\n🗺️ 地圖：https://www.google.com/maps?q=${lat},${lng}`;
 
-const message = `📍【位置與時間回報】\n🆔 設備ID：${deviceId}\n⏱️ 時間：${timeString}\n🗺️ 地圖：https://www.google.com/maps?q=${lat},${lng}`;
+const message = `📍【位置與時間回報】\n🆔 設備ID：${deviceId}\n⏱️ 日期 : ${dateString}\n⏱️ 時間：${timeString}\n🗺️ 地圖：https://www.google.com/maps?q=${lat},${lng}`;
   
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
